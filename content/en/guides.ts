@@ -403,6 +403,10 @@ export const GUIDES: Guide[] = [
     },
     faqs: [
       {
+        q: "What if I'm registering for my director or the owner?",
+        a: "The form fills the owner's register number (for an individual, the register number) from your DAN. Replace it with the owner's and continue: Wire gives you a link. Send it to the owner; they confirm with DAN and become the owner, and you stay on as a team member.",
+      },
+      {
         q: "What if I already registered on someone's behalf?",
         a: "The real owner named in the registration confirms with DAN through Wire's link and becomes the business owner. You can keep running it as a team member.",
       },
