@@ -521,7 +521,7 @@
       },
       "payments": {
         "title": "5. Payment data",
-        "body": "Transaction amounts, statuses and related metadata are kept for reconciliation and dispute resolution. All amounts are recorded in tögrög (MNT)."
+        "body": "Transaction amounts, statuses and related metadata are kept for reconciliation and dispute resolution. All amounts are recorded in tögrög (MNT). When paying through the hosted payment page, the payer's IP address, browser and device information are kept for 5 years for security and fraud prevention."
       },
       "duties": {
         "title": "6. User obligations",
