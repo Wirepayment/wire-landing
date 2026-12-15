@@ -8,14 +8,15 @@ export const LANG_COOKIE = "wire_lang";
 const ONE_YEAR = 31_536_000;
 
 /** The cookie's attributes. On wire.mn hosts it is scoped to .wire.mn so
- *  wire.mn and app.wire.mn share the choice; elsewhere (localhost, and a
- *  look-alike such as evilwire.mn) it carries no Domain. Same rule as the
- *  dashboard's langCookieOptions. */
+ *  wire.mn and app.wire.mn share the choice, and Secure (they are HTTPS
+ *  only); elsewhere (localhost, and a look-alike such as evilwire.mn) it
+ *  carries neither. Same rule as the dashboard's langCookieOptions. */
 export function langCookieOptions(host: string): {
   path: "/";
   maxAge: number;
   sameSite: "lax";
   domain?: ".wire.mn";
+  secure?: true;
 } {
   const hostname = host.replace(/:\d+$/, "").toLowerCase();
   const shared = hostname === "wire.mn" || hostname.endsWith(".wire.mn");
@@ -23,7 +24,7 @@ export function langCookieOptions(host: string): {
     path: "/",
     maxAge: ONE_YEAR,
     sameSite: "lax",
-    ...(shared ? { domain: ".wire.mn" as const } : {}),
+    ...(shared ? { domain: ".wire.mn" as const, secure: true as const } : {}),
   };
 }
 
@@ -36,6 +37,7 @@ export function langCookie(locale: Locale, host: string): string {
     `Max-Age=${o.maxAge}`,
     "SameSite=Lax",
     ...(o.domain ? [`Domain=${o.domain}`] : []),
+    ...(o.secure ? ["Secure"] : []),
   ].join("; ");
 }
 

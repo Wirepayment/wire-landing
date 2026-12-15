@@ -9,6 +9,7 @@ describe("langCookie", () => {
     expect(c).toContain("Max-Age=31536000");
     expect(c).toContain("SameSite=Lax");
     expect(c).toContain("Domain=.wire.mn");
+    expect(c).toContain("Secure");
   });
 
   it.each([
@@ -27,9 +28,12 @@ describe("langCookie", () => {
     expect(langCookieOptions(host).domain).toBe(
       shared ? ".wire.mn" : undefined,
     );
+    expect(langCookie("en", host).includes("Secure")).toBe(shared);
+    expect(langCookieOptions(host).secure).toBe(shared ? true : undefined);
   });
 
   it("has no Domain on localhost", () => {
     expect(langCookie("en", "localhost")).not.toContain("Domain");
+    expect(langCookie("en", "localhost")).not.toContain("Secure");
   });
 });
